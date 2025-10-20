@@ -32,8 +32,11 @@
     assign bg_color = settings.color_scheme_3_bg_grad | default: settings.color_scheme_3_bg
   endif
 
-  if bg_color == 'rgba(0,0,0,0)'
-    assign bg_color = false
+  if bg_color
+    assign bg_alpha = bg_color | color_extract: 'alpha'
+    if bg_alpha == 0
+      assign bg_color = false
+    endif
   endif
 -%}
 
@@ -374,7 +377,7 @@
       "type": "range",
       "id": "fixed_height_desktop",
       "min": 400,
-      "max": 1000,
+      "max": 1200,
       "step": 10,
       "unit": "px",
       "label": "Minimum fixed height on large screens",
@@ -384,7 +387,7 @@
       "type": "range",
       "id": "fixed_height_mobile",
       "min": 250,
-      "max": 500,
+      "max": 600,
       "step": 10,
       "unit": "px",
       "label": "Minimum fixed height on mobile",

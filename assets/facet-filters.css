@@ -11,7 +11,6 @@
   overflow: auto;
 }
 .facets .drawer__footer {
-  position: -webkit-sticky;
   position: sticky;
   bottom: 0;
   background-color: rgba(var(--drawer-bg-color));
@@ -106,7 +105,6 @@ input[disabled] + .filter__label {
     color: currentColor;
   }
   sticky-scroll-direction .facets.drawer {
-    position: -webkit-sticky;
     position: sticky;
     z-index: 0;
     top: var(--header-end, 0);

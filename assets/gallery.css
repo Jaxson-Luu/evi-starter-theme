@@ -7,7 +7,6 @@
 }
 
 .gallery {
-  grid-auto-rows: -webkit-min-content;
   grid-auto-rows: min-content;
 }
 .gallery.grid {
@@ -86,7 +85,7 @@
 }
 @media (min-width: 1024px) {
   .gallery-block__promo-text--opaque,
-.gallery-block__image-text:not(.gallery-block__image-text--transparent) {
+  .gallery-block__image-text:not(.gallery-block__image-text--transparent) {
     padding: calc(5 * var(--space-unit));
   }
 }

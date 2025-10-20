@@ -8,7 +8,6 @@ if (!customElements.get('product-form')) {
     init() {
       this.form = this.querySelector('.js-product-form');
       if (this.form) {
-        this.form.querySelector('[name="id"]').disabled = false;
         this.cartDrawer = document.querySelector('cart-drawer');
         this.submitBtn = this.querySelector('[name="add"]');
 

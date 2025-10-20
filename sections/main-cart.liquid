@@ -54,11 +54,10 @@
       {%- endif -%}
     </div>
 
-    {%- if cart != empty -%}
-      <div class="cart__summary p-6 md:p-8" id="cart-summary" data-section="{{ section.id }}">
-        {%- if cart != empty -%}
+    <div id="cart-summary-and-blocks" class="cart-content">
+      {%- capture summary_and_checkout -%}
+        <div class="cart__summary p-6 md:p-8 mb-8" id="cart-summary" data-section="{{ section.id }}">
           <h2 class="h5">{{ 'cart.summary.title' | t }}</h2>
-
           {%- if section.settings.show_order_note -%}
             <details-disclosure class="block mt-6">
               <details class="cart-note-disclosure disclosure disclosure--row">
@@ -156,9 +155,26 @@
               {{ 'cart.summary.continue_shopping' | t }}
             </a>
           {%- endif -%}
-        {%- endif -%}
-      </div>
-    {%- endif -%}
+        </div>
+      {%- endcapture -%}
+      {%- if cart != empty -%}
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when '@app' -%}
+              <div class="inline-block{% unless forloop.first %} mt-4{% endunless %}{% unless forloop.last %} mb-4{% endunless %}" {{ block.shopify_attributes }}>
+                {%- render block -%}
+              </div>
+
+            {%- when 'summary-and-checkout' -%}
+                <div {{ block.shopify_attributes }}>
+                  {{- summary_and_checkout -}}
+                </div>
+          {%- endcase -%}
+        {%- else -%}
+          {{- summary_and_checkout -}}
+        {%- endfor -%}
+      {%- endif-%}
+    </div>
   </form>
 </div>
 
@@ -269,6 +285,22 @@
       "label": "Default country",
       "info": "If the customer is logged-in, their default shipping address details will be selected.",
       "default": "United States"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    },
+    {
+      "type": "summary-and-checkout",
+      "limit": 1,
+      "name": "Summary and checkout",
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "This will display when there are items in the cart."
+        }
+      ]
     }
   ]
 }

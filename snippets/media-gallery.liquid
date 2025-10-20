@@ -59,7 +59,7 @@
 -%}
 
 <media-gallery
-    class="media-gallery"
+    class="media-gallery relative"
     role="region"
     {% if featured_product %}
       data-is-featured="true"
@@ -85,6 +85,10 @@
     {% endunless %}
     aria-label="{{ 'products.product.media.gallery_viewer' | t }}"
     style="--gallery-bg-color:{{ section.settings.bg_color }};--gallery-border-color:{{ section.settings.border_color }};">
+  <a class="skip-link btn btn--primary visually-hidden" href="#product-info-{{ section.id }}">
+    {{- 'accessibility.skip_to_product_info' | t -}}
+  </a>
+
   <div class="media-gallery__status visually-hidden" role="status"></div>
 
   <div class="media-gallery__viewer relative">

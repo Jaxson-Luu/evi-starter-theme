@@ -264,6 +264,7 @@
 }
 
 .product-info__add-button {
+  display: flex;
   flex: 0 0 100%;
 }
 quantity-input + .product-info__add-button {
@@ -377,6 +378,15 @@ quantity-input + .product-info__add-button {
 
 .product-spec__value p:last-child {
   margin-bottom: 0;
+}
+
+.tab-used .product-info__block .media {
+  overflow: visible;
+}
+.tab-used .product-info__block .media a:focus {
+  outline: auto Highlight;
+  outline: auto -webkit-focus-ring-color;
+  outline-offset: 3px;
 }
 
 @media (max-width: 768.98px) {

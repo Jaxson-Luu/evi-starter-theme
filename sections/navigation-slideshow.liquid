@@ -44,8 +44,11 @@
     assign bg_color = settings.color_scheme_3_bg_grad | default: settings.color_scheme_3_bg
   endif
 
-  if bg_color == 'rgba(0,0,0,0)'
-    assign bg_color = false
+  if bg_color
+    assign bg_alpha = bg_color | color_extract: 'alpha'
+    if bg_alpha == 0
+      assign bg_color = false
+    endif
   endif
 -%}
 
@@ -170,7 +173,7 @@
                 block: block
               -%}
             {%- else -%}
-              {{ 'lifestyle-2' | placeholder_svg_tag: 'media__placeholder img-fit' }}
+              {{ 'lifestyle-2' | placeholder_svg_tag: 'media__placeholder dark img-fit' }}
             {%- endif -%}
           </div>
 
@@ -369,7 +372,7 @@
       "type": "range",
       "id": "fixed_height_desktop",
       "min": 600,
-      "max": 1000,
+      "max": 1200,
       "step": 10,
       "unit": "px",
       "label": "Minimum fixed height on large screens",
@@ -379,7 +382,7 @@
       "type": "range",
       "id": "fixed_height_mobile",
       "min": 250,
-      "max": 500,
+      "max": 600,
       "step": 10,
       "unit": "px",
       "label": "Minimum fixed height on mobile",
@@ -391,7 +394,7 @@
     },
     {
       "type": "paragraph",
-      "content": "This provides a small widget which allows users to quickly browse to their desired page. To get started, create a menu in [Online Store > Navigation](/admin/menus) and choose that menu below. [Read more](https://cleancanvas.co.uk/support/enterprise/sections/navigation-slideshow)."
+      "content": "This provides a small widget which allows users to quickly browse to their desired page. To get started, create a menu in [Content > Menus](/admin/content/menus) and choose that menu below. [Read more](https://cleancanvas.co.uk/support/enterprise/sections/navigation-slideshow)."
     },
     {
       "type": "link_list",

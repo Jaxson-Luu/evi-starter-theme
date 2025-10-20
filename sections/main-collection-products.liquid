@@ -83,7 +83,6 @@
 
 <div class="container" data-num-results="{{ collection.products_count }}">
   {%- if section.settings.enable_filtering or section.settings.show_layout_toggle or section.settings.enable_sorting or compare_visible -%}
-    <script src="{{ 'products-toolbar.js' | asset_url }}" defer="defer"></script>
     {% render 'products-toolbar', results: collection %}
   {%- endif -%}
 
@@ -341,7 +340,7 @@
       "type": "checkbox",
       "id": "enable_filtering",
       "label": "Enable filtering",
-      "info": "[Customize filters](/admin/menus)",
+      "info": "[Customize filters](https://help.shopify.com/manual/online-store/search-and-discovery/filters)",
       "default": true
     },
     {
@@ -390,10 +389,38 @@
     },
     {
       "type": "checkbox",
-      "id": "show_feat_sort_opt",
-      "label": "Show \"Featured\" option",
+      "id": "sort_show_featured",
+      "label": "Enable order: Featured",
       "info": "Add your manually sorted order to the sort options.",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "sort_show_best",
+      "label": "Enable order: Best selling",
       "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "sort_show_alpha",
+      "label": "Enable order: Alphabetical",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "sort_show_price",
+      "label": "Enable order: Price",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "sort_show_date",
+      "label": "Enable order: Date added",
+      "default": true
+    },
+    {
+      "type": "paragraph",
+      "content": "The collection's default sort order will always show."
     },
     {
       "type": "checkbox",

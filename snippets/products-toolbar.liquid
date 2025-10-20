@@ -38,19 +38,43 @@
         assign option_names = ''
         assign option_values = ''
         for option in results.sort_options
-          unless option.value == 'manual' and section.settings.show_feat_sort_opt == false
-            assign option_names = option_names | append: option.name
-            assign option_values = option_values | append: option.value
-            unless forloop.last
-              assign option_names = option_names | append: '|'
-              assign option_values = option_values | append: '|'
-            endunless
+          if section.settings.sort_show_featured == false and option.value == 'manual' and collection.default_sort_by != 'manual'
+            continue
+          endif
+          if section.settings.sort_show_best == false and option.value == 'best-selling' and collection.default_sort_by != 'best-selling'
+            continue
+          endif
+          if section.settings.sort_show_alpha == false and option.value == 'title-ascending' and collection.default_sort_by != 'title-ascending'
+            continue
+          endif
+          if section.settings.sort_show_alpha == false and option.value == 'title-descending' and collection.default_sort_by != 'title-descending'
+            continue
+          endif
+          if section.settings.sort_show_price == false and option.value == 'price-ascending' and collection.default_sort_by != 'price-ascending'
+            continue
+          endif
+          if section.settings.sort_show_price == false and option.value == 'price-descending' and collection.default_sort_by != 'price-descending'
+            continue
+          endif
+          if section.settings.sort_show_date == false and option.value == 'created-ascending' and collection.default_sort_by != 'created-ascending'
+            continue
+          endif
+          if section.settings.sort_show_date == false and option.value == 'created-descending' and collection.default_sort_by != 'created-descending'
+            continue
+          endif
+
+          assign option_names = option_names | append: option.name
+          assign option_values = option_values | append: option.value
+          unless forloop.last
+            assign option_names = option_names | append: '|'
+            assign option_values = option_values | append: '|'
           endunless
         endfor
         assign option_names = option_names | split: '|'
         assign option_values = option_values | split: '|'
         assign label = 'products.sorting.sort_by_label' | t
       -%}
+
       {% render 'custom-select',
         id: 'products-sort-by',
         label: label,

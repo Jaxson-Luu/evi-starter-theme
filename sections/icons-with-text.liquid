@@ -54,7 +54,9 @@
                 {% endif %}
 
                 {%- if block.settings.custom_icon != blank -%}
-                  {{ block.settings.custom_icon | image_url: width: section.settings.icon_size | image_tag: loading: 'lazy' }}
+                  {%- assign custom_icon_size = section.settings.icon_size | times: 2 -%}
+                  <img loading="lazy" class="custom-icon" src="{{ block.settings.custom_icon | image_url: width: custom_icon_size, height: custom_icon_size, crop: 'center' }}" height="{{ section.settings.icon_size  }}" width="{{ section.settings.icon_size  }}" alt="{{ block.settings.custom_icon.alt | escape }}"/>
+
                 {%- else -%}
                   {% render 'icon',
                     icon: block.settings.icon,
@@ -479,7 +481,7 @@
           "type": "image_picker",
           "id": "custom_icon",
           "label": "Custom icon",
-          "info": "96px x 96px transparent png recommended."
+          "info": "Minimum 210px width transparent png recommended."
         },
         {
           "type": "text",

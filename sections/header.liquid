@@ -30,7 +30,7 @@
 
 {%- style -%}
   .header {
-  --bg-color: {{ section.settings.bg_color.rgba }};
+  --bg-color: {{ section.settings.bg_color.rgb }};
   --text-color: {{ section.settings.text_color.rgb }};
   --nav-bg-color: {{ section.settings.bg_color.rgb }};
   --nav-text-color: {{ section.settings.text_color.rgb }};
@@ -87,6 +87,7 @@
     {%- if section.settings.enable_search -%}
       {%- if settings.enable_predictive_search -%}
         <link rel="stylesheet" href="{{ 'predictive-search.css' | asset_url }}"{% unless show_search_types %} media="print" onload="this.media='all'"{% endunless %}>
+        {%- if show_search_types -%}<script src="{{ 'custom-select.js' | asset_url }}" defer="defer"></script>{%- endif -%}
         <script src="{{ 'predictive-search.js' | asset_url }}" defer="defer"></script>
         <script src="{{ 'tabs.js' | asset_url }}" defer="defer"></script>
       {%- endif -%}

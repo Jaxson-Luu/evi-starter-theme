@@ -1,3 +1,5 @@
+/* Gift card page styles - loaded only by the gift card page. */
+/* The gift card page does NOT load main.css */
 *,
 *::before,
 *::after {
@@ -342,8 +344,7 @@ button {
   line-height: 1.2em;
   text-align: center;
   text-transform: var(--btn-text-transform, none);
-  -webkit-appearance: none;
-          appearance: none;
+  appearance: none;
   word-break: break-word;
 }
 .btn[disabled], .btn[aria-disabled=true] {
@@ -412,9 +413,9 @@ button {
 
 @media (hover: hover) and (pointer: fine) {
   .btn--primary:not(.slider-nav__btn):not([disabled]):hover,
-.btn--secondary:not(.slider-nav__btn):not([disabled]):hover,
-.shopify-challenge__button:not([disabled]):hover,
-.shopify-payment-button .shopify-payment-button__button--unbranded:not([disabled]):hover {
+  .btn--secondary:not(.slider-nav__btn):not([disabled]):hover,
+  .shopify-challenge__button:not([disabled]):hover,
+  .shopify-payment-button .shopify-payment-button__button--unbranded:not([disabled]):hover {
     background-position: 0 100%;
   }
 }
@@ -452,8 +453,7 @@ button {
   transform: translateY(-50%);
   transition: background-color 0.2s ease;
   background-color: currentColor;
-  -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='currentColor' stroke-width='1.5' fill='none'><path d='M4.696 12h14.686m-7.007-7.5 7.5 7.5-7.5 7.5'/></svg>");
-          mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='currentColor' stroke-width='1.5' fill='none'><path d='M4.696 12h14.686m-7.007-7.5 7.5 7.5-7.5 7.5'/></svg>");
+  mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='currentColor' stroke-width='1.5' fill='none'><path d='M4.696 12h14.686m-7.007-7.5 7.5 7.5-7.5 7.5'/></svg>");
 }
 
 [dir=rtl] .btn--arrow-with-text::after,
@@ -509,6 +509,7 @@ img {
 }
 .media__placeholder.dark {
   background-color: #d5d5d5;
+  fill: #aaa;
 }
 
 .img-fit,
@@ -647,8 +648,6 @@ body {
     padding-top: 24px;
   }
 }
-/* Gift card page styles - loaded only by the gift card page. */
-/* The gift card page does NOT load main.css */
 .btn--primary {
   background-color: rgb(var(--btn-bg-color));
 }

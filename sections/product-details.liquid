@@ -297,26 +297,26 @@
           <hr class="{{ block.settings.spacing }}{% unless block.settings.show_line %} invisible{% endunless %}" {{ block.shopify_attributes }}>
 
         {%- when 'highlight-text' -%}
-          {%- if block.settings.title != blank or block.settings.text != blank -%}
-            {%- liquid
-              assign last_section_index = forloop.index0 | minus: 1
-              assign next_section_index = forloop.index
-              assign last_section_was_highlight = false
-              assign next_section_is_highlight = false
-
-              if last_section_index > -1 and section.blocks[last_section_index].type == 'highlight-text'
-                assign last_section_was_highlight = true
-              endif
-
-              if section.blocks[next_section_index].type == 'highlight-text'
-                assign next_section_is_highlight = true
-              endif
-            -%}
-
-            {%- if last_section_was_highlight == false and next_section_is_highlight -%}
-              <div class="product-details__block product-details__highlight-grid grid sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
+          {%- liquid
+          assign last_section_index = forloop.index0 | minus: 1
+          assign next_section_index = forloop.index
+          assign last_section_was_highlight = false
+          assign next_section_is_highlight = false
+          
+          if last_section_index > -1 and section.blocks[last_section_index].type == 'highlight-text'
+          assign last_section_was_highlight = true
+          endif
+          
+          if section.blocks[next_section_index].type == 'highlight-text'
+          assign next_section_is_highlight = true
+          endif
+          -%}
+          
+          {%- if last_section_was_highlight == false and next_section_is_highlight -%}
+            <div class="product-details__block product-details__highlight-grid grid sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
             {%- endif -%}
-
+            
+          {%- if block.settings.title != blank or block.settings.text != blank -%}
             <div class="{% unless last_section_was_highlight or next_section_is_highlight %}product-details__block {% endunless %}product-details__highlight text-center" {{ block.shopify_attributes }}>
               {%- if block.settings.title != blank -%}
                 <p class="h4">{{- block.settings.title | escape -}}</p>
@@ -325,10 +325,10 @@
                 <div class="rte large-text">{{ block.settings.text }}</div>
               {%- endif -%}
             </div>
+          {%- endif -%}
 
-            {%- if last_section_was_highlight and next_section_is_highlight == false -%}
-              </div>
-            {%- endif -%}
+          {%- if last_section_was_highlight and next_section_is_highlight == false -%}
+            </div>
           {%- endif -%}
 
         {%- when 'payment-methods' -%}
@@ -495,7 +495,7 @@
         },
         {
           "type": "paragraph",
-          "content": "Include a list of labels and product metafield keys below, separated by a colon, one per line. E.g. Trim color:custom.trim_color. [Read more](https://cleancanvas.co.uk/support/enterprise/templates/product-page)"
+          "content": "Include a list of labels and product or variant metafield keys below, separated by a colon, one per line. E.g. Trim color:custom.trim_color. [Read more](https://cleancanvas.co.uk/support/enterprise/templates/product-page#product-details-section)"
         },
         {
           "type": "checkbox",

@@ -47,7 +47,13 @@
   margin-bottom: 0;
 }
 .card--sticky-atc .price__current {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
   white-space: break-spaces;
+}
+.card--sticky-atc .price__from {
+  margin-inline-end: 5px;
 }
 
 .sticky-atc-panel__heading {
@@ -79,7 +85,7 @@
     transform: translateX(-50%);
   }
   .scrolled-to-bottom .sticky-atc-panel.sticky-atc-panel--center,
-.sticky-atc-panel--out.sticky-atc-panel--center {
+  .sticky-atc-panel--out.sticky-atc-panel--center {
     transform: translateX(-50%) translateY(100%);
   }
 }

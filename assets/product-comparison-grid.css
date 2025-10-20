@@ -40,7 +40,6 @@
 }
 
 .product-comparison-grid__sticky {
-  position: -webkit-sticky;
   position: sticky;
   left: 20px;
 }

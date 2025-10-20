@@ -70,7 +70,12 @@
     assign bg_color = settings.color_scheme_3_bg_grad | default: settings.color_scheme_3_bg
   endif
 
-  if bg_color == settings.bg_color or bg_color == 'rgba(0,0,0,0)'
+  if bg_color and bg_color != settings.bg_color
+    assign bg_alpha = bg_color | color_extract: 'alpha'
+    if bg_alpha == 0
+      assign bg_color = false
+    endif
+  else
     assign bg_color = false
   endif
 -%}
@@ -117,7 +122,7 @@
         {%- endif -%}
       </div>
 
-      <div class="product-info media-with-text__text w-full">
+      <div class="product-info media-with-text__text w-full" id="product-info-{{ section.id }}">
         {%- for block in section.blocks -%}
           {%- case block.type -%}
             {%- when '@app' -%}
@@ -224,7 +229,7 @@
 
             {%- when 'price' -%}
               <div class="product-info__block product-info__block--sm product-price" {{ block.shopify_attributes }}>
-                <div class="product-info__price">
+                <div class="product-info__price" role="status">
                   {% render 'price', product: product, use_variant: true %}
                 </div>
                 {%- if product != blank -%}
@@ -346,7 +351,7 @@
 
                       <div class="alert mb-8 bg-error-bg text-error-text js-form-error text-start" role="alert" hidden></div>
 
-                      <input type="hidden" name="id" value="{{ current_variant.id }}" disabled>
+                      <input type="hidden" name="id" value="{{ current_variant.id }}">
                       <div class="product-info__add-to-cart flex{% if enable_dynamic_checkout %} qty-input--secondary-btn{% endif %}">
                         {%- if block.settings.show_qty_selector -%}
                           {% render 'quantity-input', layout_style: 'combined' %}
@@ -397,7 +402,13 @@
             <div class="product-info__block" {{ block.shopify_attributes }}>
               <div class="social-share flex items-center">
                 <p class="social-share__heading mb-0 font-bold">{{ 'general.social.share_heading' | t }}:</p>
-                {% render 'social-share', share_title: product.title, share_url: product.url, share_image: product %}
+                {% render 'social-share'                  
+                  share_twitter: block.settings.show_twitter,
+                  share_facebook: block.settings.show_facebook,
+                  share_pinterest: block.settings.show_pinterest,
+                  share_title: product.title, 
+                  share_url: product.url, 
+                  share_image: product %}
               </div>
             </div>
 
@@ -532,6 +543,12 @@
                     </div>
                   {%- endif -%}
                 {%- endfor -%}
+
+                {%- if section.settings.select_first_variant == false -%}
+                  <div class="variant-label js-variant-label" hidden data-variant-id="">
+                    {% render 'product-label', product: product, is_product_card: false, limit: 99, show_variant_icon: block.settings.show_variant_icon %}
+                  </div>
+                {%- endif -%}
               {%- endcapture -%}
 
               {%- if variant_labels != blank -%}
@@ -1465,6 +1482,26 @@
     {
       "type": "share",
       "name": "Share",
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_twitter",
+          "label": "Show X (formerly Twitter)",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "show_facebook",
+          "label": "Show Facebook",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "show_pinterest",
+          "label": "Show Pinterest",
+          "default": true
+        }
+      ],
       "limit": 1
     },
     {

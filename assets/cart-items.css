@@ -191,7 +191,7 @@ cart-items {
     grid-template-columns: 112px auto auto;
   }
   .cart-item__details,
-.cart-item__qty {
+  .cart-item__qty {
     grid-column: 2/3;
   }
   .cart-item__total {

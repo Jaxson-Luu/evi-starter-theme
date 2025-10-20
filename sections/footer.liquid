@@ -22,6 +22,13 @@
         {%- assign is_first_disclosure = true -%}
         {%- for block in section.blocks -%}
           {%- case block.type -%}
+            {% when '@app' %}
+              <div class="footer-col footer-col--app footer-col--not-collapsed" {{ block.shopify_attributes }}{% if settings.animations_enabled != "disabled" %} data-cc-animate data-cc-animate-delay="{{ forloop.index | times: 0.07 }}s"{% endif %}>
+                <div class="footer-block mb-8">
+                  {% render block %}
+                </div>
+              </div>
+
             {%- when 'text' -%}
               <div class="footer-col footer-col--text footer-col--not-collapsed{% if section.blocks.size == 1 %} footer-col--text-full-width{% endif %}" {{ block.shopify_attributes }}{% if settings.animations_enabled != "disabled" %} data-cc-animate data-cc-animate-delay="{{ forloop.index | times: 0.07 }}s"{% endif %}>
                 <div class="footer-block mb-8 {{ block.settings.text_align }}">
@@ -309,6 +316,9 @@
   ],
   "max_blocks": 4,
   "blocks": [
+    {
+      "type": "@app"
+    },
     {
       "type": "link_list",
       "name": "Footer menu",

@@ -45,8 +45,10 @@
     {{- 'products.product.qty' | t -}}
   </label>
   <div class="qty-input qty-input--{{ layout_style }} inline-flex items-center w-full">
-    <button type="button" class="qty-input__btn btn btn--minus no-js-hidden" name="minus">
-      <span class="visually-hidden">-</span>
+    <button type="button" class="qty-input__btn btn btn--minus no-js-hidden" name="minus" aria-controls="{{ id }}">
+      <span class="visually-hidden">
+        {{- 'cart.items.decrease_quantity' | t -}}
+      </span>
     </button>
     <input type="number"
            class="qty-input__input input"
@@ -68,8 +70,10 @@
              value="{% if is_quick_order %}0{% else %}1{% endif %}"
            {%- endif %}
            {% if variant_id %}data-variant-id="{{ variant_id }}"{% endif %}>
-    <button type="button" class="qty-input__btn btn btn--plus no-js-hidden" name="plus"{% unless can_increase %} disabled{% endunless %}>
-      <span class="visually-hidden">+</span>
+    <button type="button" class="qty-input__btn btn btn--plus no-js-hidden" name="plus" aria-controls="{{ id }}"{% unless can_increase %} disabled{% endunless %}>
+      <span class="visually-hidden">
+        {{- 'cart.items.increase_quantity' | t -}}
+      </span>
     </button>
   </div>
 </quantity-input>

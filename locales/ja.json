@@ -75,6 +75,7 @@
   },
   "accessibility": {
     "skip_to_content": "コンテンツへスキップ",
+    "skip_to_product_info": "商品情報にスキップ",
     "close": "閉じる",
     "loading": "読み込み中...",
     "main_navigation": "主要",
@@ -373,6 +374,8 @@
     "items": {
       "product": "商品",
       "quantity": "数量",
+      "increase_quantity": "数量を増やす",
+      "decrease_quantity": "数量を減らす",
       "price": "値段",
       "remove": "削除",
       "total": "小計",

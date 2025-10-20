@@ -14,7 +14,7 @@
   width: 100%;
   max-width: 800px;
   min-height: 240px;
-  max-height: calc(100dvh - var(--gutter) * 2);
+  max-height: calc(var(--viewport-height) - var(--gutter) * 2);
   margin: var(--gutter);
   overflow: auto;
   transform: scale(0.8);
@@ -46,6 +46,13 @@
 .modal__image {
   flex: 0 0 50%;
   max-width: 360px;
+}
+
+html:has(.modal[open]) {
+  overflow: hidden;
+}
+html:has(.modal[open]) > body {
+  width: calc(100% - var(--scrollbar-width));
 }
 
 @media (min-width: 600px) {

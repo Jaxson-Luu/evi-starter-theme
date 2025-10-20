@@ -303,10 +303,22 @@ if (!customElements.get('variant-picker')) {
         const priceWasEl = this.price.querySelector('.price__was');
         const unitPriceEl = this.price.querySelector('.unit-price');
 
-        // Update current price and original price if on sale.
-        priceCurrentEl.innerHTML = this.data.formatted[this.variant.id].price;
-        if (priceWasEl)
-          priceWasEl.innerHTML = this.data.formatted[this.variant.id].compareAtPrice || '';
+        // Update price.
+        if (variant.compare_at_price > variant.price) {
+          priceCurrentEl.querySelector('.js-label').textContent = theme.strings.salePrice;
+          priceCurrentEl.querySelector('.js-value').innerHTML = this.data.formatted[variant.id].price;
+          if (priceWasEl) {
+            priceWasEl.querySelector('.js-label').textContent = theme.strings.regularPrice;
+            priceWasEl.querySelector('.js-value').innerHTML = this.data.formatted[variant.id].compareAtPrice || '';
+          }
+        } else {
+          priceCurrentEl.querySelector('.js-label').textContent = theme.strings.regularPrice;
+          priceCurrentEl.querySelector('.js-value').innerHTML = this.data.formatted[variant.id].price;
+          if (priceWasEl) {
+            priceWasEl.querySelector('.js-label').textContent = '';
+            priceWasEl.querySelector('.js-value').innerHTML = '';
+          }
+        }
 
         // Update unit price, if specified.
         if (this.variant.unit_price_measurement) {

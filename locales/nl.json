@@ -75,6 +75,7 @@
   },
   "accessibility": {
     "skip_to_content": "Ga naar inhoud",
+    "skip_to_product_info": "Ga direct naar productinformatie",
     "close": "Sluiten",
     "loading": "Aan het laden...",
     "main_navigation": "Primair",
@@ -373,6 +374,8 @@
     "items": {
       "product": "Product",
       "quantity": "Aantal",
+      "increase_quantity": "Verhoog de hoeveelheid",
+      "decrease_quantity": "Verlaag de hoeveelheid",
       "price": "Prijs",
       "remove": "Verwijderen",
       "total": "Subtotaal",

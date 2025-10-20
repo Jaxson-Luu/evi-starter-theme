@@ -69,7 +69,12 @@
     assign section_bg_color = settings.color_scheme_3_bg
   endif
 
-  if section_bg_color == settings.bg_color or section_bg_color == 'rgba(0,0,0,0)'
+  if section_bg_color and section_bg_color != settings.bg_color
+    assign section_bg_alpha = bg_color | color_extract: 'alpha'
+    unless section_bg_alpha > 0
+      assign section_bg_color = false
+    endunless
+  else
     assign section_bg_color = false
   endif
 -%}

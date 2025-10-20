@@ -93,6 +93,8 @@
       {%- for value in option_values -%}
         <li class="custom-select__option flex items-center js-option" id="{{ id }}-opt-{{ forloop.index0 }}" role="option"
             data-value="{{ value | escape }}"
+            data-value-id="{{ value.id }}"
+            {%- if value.product_url != blank %} data-product-url="{{ value.product_url }}"{% endif %}
             {%- if swatches %} data-swatch="{{ value | escape | downcase }}"
               {%- if native_swatches and value.swatch.image %}
                 style="--native-swatch-image: url({{ value.swatch.image | image_url: width: swatch_size, height: swatch_size, crop: 'center' }})"

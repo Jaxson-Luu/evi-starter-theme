@@ -13,7 +13,12 @@
     assign bg_color = settings.color_scheme_3_bg_grad | default: settings.color_scheme_3_bg
   endif
 
-  if bg_color == 'rgba(0,0,0,0)' or bg_color == settings.bg_color
+  if bg_color and bg_color != settings.bg_color
+    assign bg_alpha = bg_color | color_extract: 'alpha'
+    if bg_alpha == 0
+      assign bg_color = false
+    endif
+  else
     assign bg_color = false
   endif
 -%}

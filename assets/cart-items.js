@@ -105,8 +105,8 @@ if (!customElements.get('cart-items')) {
           const cartSummaryCss = document.getElementById('cart-summary-css');
           if (cartSummaryCss) cartSummaryCss.remove();
 
-          const cartSummary = document.getElementById('cart-summary');
-          if (cartSummary) cartSummary.hidden = true;
+          const cartContent = document.getElementById('cart-summary-and-blocks');
+          if (cartContent) cartContent.hidden = true;
         }
 
         this.getSectionsToRender().forEach((section) => {

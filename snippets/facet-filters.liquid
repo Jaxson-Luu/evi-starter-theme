@@ -186,19 +186,43 @@
                       <div class="filter__content">
                         <ul role="list">
                           {%- for option in results.sort_options -%}
-                            {%- unless option.value == 'manual' and section.settings.show_feat_sort_opt == false -%}
-                              <li>
-                                <input type="radio"
-                                       class="checkbox js-drawer-sort-by"
-                                       id="filter-sort-{{ forloop.index }}"
-                                       name="sort_by"
-                                       value="{{ option.value | escape }}"
-                                       {% if option.value == sort_by %}checked{% endif %}>
-                                <label for="filter-sort-{{ forloop.index }}" class="flex items-start w-full m-0">
-                                  <span class="flex-auto">{{- option.name | escape -}}</span>
-                                </label>
-                              </li>
-                            {%- endunless -%}
+                            {%- liquid
+                              if section.settings.sort_show_featured == false and option.value == 'manual' and collection.default_sort_by != 'manual'
+                                continue
+                              endif
+                              if section.settings.sort_show_best == false and option.value == 'best-selling' and collection.default_sort_by != 'best-selling'
+                                continue
+                              endif
+                              if section.settings.sort_show_alpha == false and option.value == 'title-ascending' and collection.default_sort_by != 'title-ascending'
+                                continue
+                              endif
+                              if section.settings.sort_show_alpha == false and option.value == 'title-descending' and collection.default_sort_by != 'title-descending'
+                                continue
+                              endif
+                              if section.settings.sort_show_price == false and option.value == 'price-ascending' and collection.default_sort_by != 'price-ascending'
+                                continue
+                              endif
+                              if section.settings.sort_show_price == false and option.value == 'price-descending' and collection.default_sort_by != 'price-descending'
+                                continue
+                              endif
+                              if section.settings.sort_show_date == false and option.value == 'created-ascending' and collection.default_sort_by != 'created-ascending'
+                                continue
+                              endif
+                              if section.settings.sort_show_date == false and option.value == 'created-descending' and collection.default_sort_by != 'created-descending'
+                                continue
+                              endif
+                            -%}
+                            <li>
+                              <input type="radio"
+                                      class="checkbox js-drawer-sort-by"
+                                      id="filter-sort-{{ forloop.index }}"
+                                      name="sort_by"
+                                      value="{{ option.value | escape }}"
+                                      {% if option.value == sort_by %}checked{% endif %}>
+                              <label for="filter-sort-{{ forloop.index }}" class="flex items-start w-full m-0">
+                                <span class="flex-auto">{{- option.name | escape -}}</span>
+                              </label>
+                            </li>
                           {%- endfor -%}
                         </ul>
                       </div>

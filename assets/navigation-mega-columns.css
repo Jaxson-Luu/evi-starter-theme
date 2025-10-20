@@ -20,7 +20,7 @@
     display: none;
   }
   .mega-nav--columns .child-nav__item,
-.mega-nav--columns .main-nav__grandchild {
+  .mega-nav--columns .main-nav__grandchild {
     padding-right: 0;
     padding-left: 0;
   }

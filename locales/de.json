@@ -75,6 +75,7 @@
   },
   "accessibility": {
     "skip_to_content": "Direkt zum Inhalt",
+    "skip_to_product_info": "Zu Produktinformationen springen",
     "close": "Schließen",
     "loading": "Wird geladen...",
     "main_navigation": "Primär",
@@ -373,6 +374,8 @@
     "items": {
       "product": "Produkt",
       "quantity": "Anzahl",
+      "increase_quantity": "Menge erhöhen",
+      "decrease_quantity": "Menge verringern",
       "price": "Preis",
       "remove": "Löschen",
       "total": "Gesamtsumme",

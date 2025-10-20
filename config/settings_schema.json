@@ -2,7 +2,7 @@
   {
     "name": "theme_info",
     "theme_name": "Enterprise",
-    "theme_version": "1.6.2",
+    "theme_version": "2.0.0",
     "theme_author": "Clean Canvas",
     "theme_documentation_url": "https://cleancanvas.co.uk/support/enterprise",
     "theme_support_url": "https://cleancanvas.co.uk/support/enterprise"
@@ -593,7 +593,7 @@
       {
         "type": "checkbox",
         "id": "show_breadcrumbs_article",
-        "label": "Articles",
+        "label": "Blog posts",
         "default": true
       },
       {
@@ -2548,7 +2548,7 @@
         "step": 1,
         "default": 10,
         "label": "Maximum number of items to show per result type",
-        "info": "For example if this is set to 5, customers will see a maximum of 5 products, 5 articles, 5 suggestions, etc."
+        "info": "For example if this is set to 5, customers will see a maximum of 5 products, 5 blog posts, 5 suggestions, etc."
       },
       {
         "type": "checkbox",
@@ -2592,7 +2592,7 @@
         "type": "text",
         "id": "search_input_placeholder_2",
         "label": "Prompt text 2",
-        "default": "Search for articles"
+        "default": "Search for blog posts"
       },
       {
         "type": "text",

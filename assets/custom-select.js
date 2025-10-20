@@ -350,7 +350,10 @@ if (!customElements.get('custom-select')) {
           this.nativeSelect.dispatchEvent(new Event('change', { bubbles: true }));
         } else {
           // Dispatch a 'change' event on the custom select element.
-          const detail = { selectedValue: option.dataset.value };
+          const detail = {
+            selectedValue: option.dataset.value,
+            productUrl: option.dataset.productUrl
+          };
           this.dispatchEvent(new CustomEvent('change', { bubbles: true, detail }));
         }
       }
